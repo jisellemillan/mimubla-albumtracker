@@ -1,0 +1,7 @@
+{
+  "name": "albumtracker",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "react-vite"
+}
