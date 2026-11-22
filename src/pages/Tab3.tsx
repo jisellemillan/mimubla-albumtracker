@@ -2,17 +2,18 @@ import React, { useState } from 'react';
 import {
   IonContent, IonHeader, IonPage, IonTitle, IonToolbar,
   IonChip, IonList, IonItem, IonThumbnail, IonLabel,
-  IonButton, IonIcon
+  IonButton, IonIcon, IonButtons
 } from '@ionic/react';
 import {
   star, starOutline, checkmarkCircle, timeOutline,
-  trashOutline, musicalNotesOutline
+  trashOutline, musicalNotesOutline, logOutOutline
 } from 'ionicons/icons';
 import { useLibrary } from '../context/LibraryContext';
-
+import { useAuth } from '../context/AuthContext';
 
 const Tab3: React.FC = () => {
   const { albums, toggleStatus, setRating, removeAlbum } = useLibrary();
+  const { user, logout } = useAuth();
   const [filter, setFilter] = useState<'todos' | 'escuchado' | 'pendiente'>('todos');
 
   // Contadores dinámicos
@@ -30,6 +31,18 @@ const Tab3: React.FC = () => {
       <IonHeader>
         <IonToolbar>
           <IonTitle>Mis álbumes</IonTitle>
+            <IonButtons slot="end">
+            {user?.photoURL && (
+              <img
+                src={user.photoURL}
+                alt="Perfil"
+                style={{ width: '30px', height: '30px', borderRadius: '50%', marginRight: '6px' }}
+              />
+            )}
+            <IonButton color="danger" onClick={logout} title="Cerrar sesión">
+              <IonIcon slot="icon-only" icon={logOutOutline} />
+            </IonButton>
+          </IonButtons>
         </IonToolbar>
       </IonHeader>
 
