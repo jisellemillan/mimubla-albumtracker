@@ -10,6 +10,7 @@ export default defineConfig({
     react(),
     legacy()
   ],
+  // @ts-expect-error - Vitest config
   test: {
     globals: true,
     environment: 'jsdom',
