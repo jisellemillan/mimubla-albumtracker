@@ -1,0 +1,47 @@
+{
+  "project_info": {
+    "project_number": "468161055617",
+    "project_id": "mimubla-album",
+    "storage_bucket": "mimubla-album.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:468161055617:android:65db4913d07965f0bbf680",
+        "android_client_info": {
+          "package_name": "io.ionic.starter"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "468161055617-iqlt9donepo4art0953fa23n07m3pqkh.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "io.ionic.starter",
+            "certificate_hash": "b1b31606a8aeffb5f7d6af4e90dc15d34185628c"
+          }
+        },
+        {
+          "client_id": "468161055617-tpso748hu1n35ikadhbkqmgbg5v25bqi.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBeA_uwESNVRByhbC4Jflt7bpkk2XdMwV4"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "468161055617-tpso748hu1n35ikadhbkqmgbg5v25bqi.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

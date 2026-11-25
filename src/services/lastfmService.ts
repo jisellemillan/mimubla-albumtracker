@@ -40,3 +40,4 @@ export const getAlbumInfo = async (artist: string, album: string) => {
   const data = await response.json();
   return data.album || null;
 };
+
