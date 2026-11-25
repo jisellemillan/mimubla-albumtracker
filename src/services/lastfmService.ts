@@ -41,3 +41,30 @@ export const getAlbumInfo = async (artist: string, album: string) => {
   return data.album || null;
 };
 
+export interface AlbumTrack {
+  name: string;
+  artist: string;
+  duration: string;
+}
+
+export const getAlbumTracks = async (artist: string, album: string): Promise<AlbumTrack[]> => {
+  const url = `${BASE_URL}?method=album.getinfo&api_key=${API_KEY}&artist=${encodeURIComponent(artist)}&album=${encodeURIComponent(album)}&format=json`;
+  const res = await fetch(url);
+  const data = await res.json();
+
+  const rawTracks = data?.album?.tracks?.track;
+  if (!rawTracks) return [];
+
+  const trackList = Array.isArray(rawTracks) ? rawTracks : [rawTracks];
+
+  return trackList.map((t: any) => {
+    const secs = Number(t.duration) || 0;
+    const mins = Math.floor(secs / 60);
+    const remSecs = String(secs % 60).padStart(2, '0');
+    return {
+      name: t.name,
+      artist: typeof t.artist === 'string' ? t.artist : t.artist?.name || artist,
+      duration: secs > 0 ? `${mins}:${remSecs} min` : '--:--',
+    };
+  });
+};

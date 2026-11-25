@@ -6,7 +6,7 @@ export interface SavedAlbum {
   artist: string;
   image: string;
   status: 'escuchado' | 'pendiente';
-  rating: number; // 0 a 5 estrellas
+  rating: number;
 }
 
 interface LibraryContextType {
@@ -16,21 +16,31 @@ interface LibraryContextType {
   toggleStatus: (id: string) => void;
   setRating: (id: string, rating: number) => void;
   isSaved: (id: string) => boolean;
+  trackRatings: Record<string, number>;
+  setTrackRating: (trackId: string, rating: number) => void;
+  getTrackRating: (trackId: string) => number;
 }
 
 const LibraryContext = createContext<LibraryContextType | undefined>(undefined);
 
 export const LibraryProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
-  // Carga los álbumes guardados en el dispositivo al abrir la app
   const [albums, setAlbums] = useState<SavedAlbum[]>(() => {
     const saved = localStorage.getItem('mimubla_albums');
     return saved ? JSON.parse(saved) : [];
   });
 
-  // Cada vez que cambia la lista, la guarda automáticamente en localStorage
+  const [trackRatings, setTrackRatings] = useState<Record<string, number>>(() => {
+    const saved = localStorage.getItem('mimubla_track_ratings');
+    return saved ? JSON.parse(saved) : {};
+  });
+
   useEffect(() => {
     localStorage.setItem('mimubla_albums', JSON.stringify(albums));
   }, [albums]);
+
+  useEffect(() => {
+    localStorage.setItem('mimubla_track_ratings', JSON.stringify(trackRatings));
+  }, [trackRatings]);
 
   const addAlbum = (album: Omit<SavedAlbum, 'status' | 'rating'>) => {
     if (albums.some((a) => a.id === album.id)) return;
@@ -55,8 +65,26 @@ export const LibraryProvider: React.FC<{ children: React.ReactNode }> = ({ child
 
   const isSaved = (id: string) => albums.some((a) => a.id === id);
 
+  const setTrackRating = (trackId: string, rating: number) => {
+    setTrackRatings((prev) => ({ ...prev, [trackId]: rating }));
+  };
+
+  const getTrackRating = (trackId: string) => trackRatings[trackId] || 0;
+
   return (
-    <LibraryContext.Provider value={{ albums, addAlbum, removeAlbum, toggleStatus, setRating, isSaved }}>
+    <LibraryContext.Provider
+      value={{
+        albums,
+        addAlbum,
+        removeAlbum,
+        toggleStatus,
+        setRating,
+        isSaved,
+        trackRatings,
+        setTrackRating,
+        getTrackRating,
+      }}
+    >
       {children}
     </LibraryContext.Provider>
   );
